@@ -154,6 +154,3 @@ The backend reuses an asynchronous HTTP client, sends cache-control headers, val
 Weather and geocoding data: [Open-Meteo](https://open-meteo.com/), [forecast API](https://open-meteo.com/en/docs), [geocoding API](https://open-meteo.com/en/docs/geocoding-api), [terms](https://open-meteo.com/en/terms), and [data licence](https://open-meteo.com/en/license) (CC BY 4.0). Data are transformed for presentation; forecasts are not guarantees. The free service is intended for non-commercial use and is rate limited.
 
 Libraries and infrastructure: [FastAPI](https://fastapi.tiangolo.com/), [HTTPX](https://www.python-httpx.org/), [Uvicorn](https://www.uvicorn.org/), [pytest](https://docs.pytest.org/), [Playwright](https://playwright.dev/python/), [HAProxy](https://www.haproxy.org/), [systemd](https://systemd.io/).
-
-Code drafted with AI assistance; review, understand and adapt it in accordance with the course's originality and AI-use policies before submission.
-
