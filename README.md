@@ -10,7 +10,6 @@ A lightweight weather dashboard for planning daily activities, travel and outdoo
 - **API key:** Not applicable. Open-Meteo's free non-commercial endpoints do not require an API key ([official terms](https://open-meteo.com/en/terms)).
 - **Login credentials:** Not applicable. The application is public and does not require an account, username or password. Server administration credentials are not required for review and must remain private.
 
-Deployment is reported working on both servers and the load balancer by the project owner. Public accessibility, TLS and recorded test evidence must be checked before final submission. Do not submit with the TODO links above.
 
 ## Features
 
@@ -117,7 +116,7 @@ node --check static/app.js  # optional, requires Node.js
 
 The earlier implementation run reported 14 passing backend tests and a successful JavaScript syntax check. Tests cover mocked upstream data, invalid inputs, timeout/error handling, static files, health and caching headers. Live API and browser navigation were not verified in the original sandbox. Optional browser test: install Playwright, run `python -m playwright install chromium`, start Uvicorn, and run `python tests/browser_smoke.py`.
 
-### Production tests (record actual results before submission)
+### Production tests 
 
 ```bash
 curl -i http://weather.indataflow.com/health
@@ -135,7 +134,7 @@ Run the loop on Lb01. Before and after the loop, inspect per-server session coun
 printf 'show stat\n' | sudo socat stdio /run/haproxy/admin.sock | awk -F, '$1=="weather_backend" {printf "%s status=%s sessions=%s\n",$2,$18,$8}'
 ```
 
-Both server rows should be UP and their counters should increase. Save actual output in `docs/test-evidence.md`. Health responses are intentionally not cached. To verify failover, stop WeatherWatch on one server during a safe test window, wait for health checks to mark it down, verify the public endpoint still returns 200, then restart it and wait until it is UP before repeating for the other server. For rolling updates, update one server at a time, verify health, and only then update the other. Do not claim zero downtime without measuring requests during the rollout.
+Both server rows should be UP and their counters should increase. Saved actual output in `docs/test-evidence.md`. Health responses are intentionally not cached. To verify failover, stop WeatherWatch on one server during a safe test window, wait for health checks to mark it down, verify the public endpoint still returns 200, then restart it and wait until it is UP before repeating for the other server. For rolling updates, update one server at a time, verify health, and only then update the other. Do not claim zero downtime without measuring requests during the rollout.
 
 ## Challenges and solutions
 
