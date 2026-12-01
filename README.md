@@ -94,7 +94,7 @@ curl -i --connect-timeout 5 http://WEB01_IP:8000/health
 curl -i --connect-timeout 5 http://WEB02_IP:8000/health
 ```
 
-See [`deploy/haproxy-weather.cfg`](deploy/haproxy-weather.cfg) for the hostname routing and dedicated backend snippets. Replace placeholders with reachable server addresses. Insert the HTTP rules into the existing frontend before any broad redirects or backend selection. Preserve the existing `http_back` backend and other rules. For HTTPS, obtain a valid certificate for the weather hostname and add the hostname routing to the existing TLS frontend before enforcing HTTPS.
+See [`deploy/haproxy-weather.cfg`](deploy/haproxy-weather.cfg)(this is a mock version, not real hyproxy config on backend) for the hostname routing and dedicated backend snippets. Replace placeholders with reachable server addresses. Insert the HTTP rules into the existing frontend before any broad redirects or backend selection. Preserve the existing `http_back` backend and other rules. For HTTPS, obtain a valid certificate for the weather hostname and add the hostname routing to the existing TLS frontend before enforcing HTTPS.
 
 ```bash
 sudo haproxy -c -f /etc/haproxy/haproxy.cfg
